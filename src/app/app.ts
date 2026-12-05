@@ -5,6 +5,7 @@ import { Router, Event, NavigationEnd } from '@angular/router';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { Notyf } from 'notyf';
 import { first } from 'rxjs';
+import { GoogleTagManagerService } from 'angular-google-tag-manager';
 
 @Component({
   selector: 'app-root',
@@ -18,7 +19,10 @@ export class App implements AfterViewInit, OnInit {
   protected readonly router = inject(Router);
   protected notyf: Notyf | null = null;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private gtmService: GoogleTagManagerService
+  ) {
     if (isPlatformBrowser(this.platformId)) {
       this.notyf = new Notyf();
     }
@@ -45,6 +49,12 @@ export class App implements AfterViewInit, OnInit {
               document.body.style.paddingRight = '';
               this.initFlyonUI();
             }, 100);
+            const gtmTag = {
+              event: 'page',
+              pageName: event.url
+            };
+
+            this.gtmService.pushTag(gtmTag);
           }
         });
 

@@ -44,6 +44,7 @@ export const appConfig: ApplicationConfig = {
       withNgxsStoragePlugin({ keys: [AuthStates] }),
       withNgxsWebSocketPlugin({ url: API_SOCKET }),
     ),
-    { provide: TitleStrategy, useClass: AppTitleStrategy }
+    { provide: TitleStrategy, useClass: AppTitleStrategy },
+    { provide: 'googleTagManagerId', useValue: 'G-0TNSC06415' }
   ],
 };

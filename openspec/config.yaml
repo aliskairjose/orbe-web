@@ -1,19 +1,72 @@
+# OpenSpec configuration for Angular 21 + Tailwind CSS v4
+# Ubicación: openspec/config.yaml
+
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
 context: |
-   Tech stack: TypeScript, Angualar 21, Tailwind, flyonui, ngxs/store
-   We use conventional commits
-   Domain: e-commerce platform
+  Proyecto frontend desarrollado con Angular 21 y Tailwind CSS v4.
+  Escribe todos los artefactos de OpenSpec en español, manteniendo en inglés
+  los nombres oficiales de APIs, clases, métodos, paquetes y términos técnicos.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  Stack y convenciones:
+  - Angular 21 con TypeScript en modo estricto.
+  - Preferir componentes standalone y la arquitectura recomendada por Angular.
+  - Usar Angular Router para navegación y lazy loading cuando aporte valor.
+  - Preferir Signals para estado local/reactividad; usar RxJS cuando el flujo
+    asíncrono o la integración lo justifique.
+  - Usar servicios para encapsular acceso a datos y lógica compartida.
+  - Usar Reactive Forms para formularios complejos y validación explícita.
+  - Usar HttpClient para llamadas HTTP; centralizar configuración e interceptores
+    cuando sean necesarios para autenticación, errores o correlación.
+  - Tailwind CSS v4 para estilos utilitarios. Seguir su configuración CSS-first
+    y evitar instrucciones propias de Tailwind v3 salvo que el proyecto lo requiera.
+  - Mantener diseño responsive, accesibilidad (WCAG 2.2 AA como objetivo),
+    estados de carga/vacío/error y mensajes de validación comprensibles.
+  - No introducir dependencias nuevas si Angular o la plataforma ya resuelven
+    el caso de uso. Justificar las dependencias adicionales.
+  - No inventar endpoints, contratos API ni reglas de negocio: documentar los
+    supuestos y señalar los datos que falten.
+  - Mantener separación clara entre presentación, estado, servicios y modelos.
+  - Proteger rutas y datos en la interfaz cuando corresponda, sin considerar
+    las protecciones del frontend sustituto de la autorización del backend.
+  - Añadir pruebas automatizadas para comportamiento relevante y regresiones.
+
+rules:
+  proposal:
+    - Describe el problema, los objetivos, el alcance y lo que queda fuera de alcance.
+    - Identifica riesgos de UX, accesibilidad, seguridad y compatibilidad.
+    - Mantén la propuesta enfocada en resultados observables, no en detalles prematuros de implementación.
+
+  specs:
+    - Define requisitos verificables mediante escenarios Given/When/Then.
+    - Incluye estados de carga, éxito, vacío, error y permisos cuando sean relevantes.
+    - Describe el comportamiento observable; deja los detalles internos de Angular para design.md.
+    - Incluye criterios de accesibilidad y comportamiento responsive cuando afecten a la funcionalidad.
+    - No inventes reglas de negocio ni contratos de API ausentes.
+
+  design:
+    - Documenta componentes, rutas, servicios, modelos, gestión de estado y límites entre capas afectados.
+    - Explica la estrategia de integración HTTP, errores y autenticación solo cuando aplique.
+    - Para estilos, usa convenciones compatibles con Tailwind CSS v4 y su enfoque CSS-first.
+    - Considera lazy loading, rendimiento, seguridad, accesibilidad y mantenibilidad.
+    - Registra decisiones técnicas relevantes y alternativas descartadas.
+
+  tasks:
+    - Divide el trabajo en tareas pequeñas, ordenadas por dependencia y comprobables.
+    - Incluye pruebas unitarias o de integración para la lógica modificada y pruebas de interfaz cuando aporten valor.
+    - Incluye validaciones de lint, build y pruebas antes de dar por terminada la implementación.
+    - Señala explícitamente tareas bloqueadas por contratos API, decisiones de diseño o requisitos pendientes.
+    - No marques una tarea como completada sin verificar su resultado.
+
+operations:
+  apply:
+    guidance:
+      - Revisa el código existente y sigue sus convenciones antes de crear nuevas abstracciones.
+      - Implementa por incrementos pequeños y ejecuta las pruebas pertinentes.
+      - Verifica compatibilidad con Angular 21 y Tailwind CSS v4; no uses APIs ni configuración de versiones anteriores sin comprobarlas.
+      - Al finalizar, resume archivos cambiados, pruebas ejecutadas y cualquier limitación pendiente.
+
+  archive:
+    guidance:
+      - Resume brevemente el comportamiento implementado y los requisitos satisfechos.
+      - Indica pruebas ejecutadas, decisiones relevantes y trabajo pendiente conocido.
